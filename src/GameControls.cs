@@ -42,6 +42,18 @@ internal static class GameControls
         if (Active) waitingForRelease = true;
     }
 
+    /// Gives the game its controls back right away (the mod is being switched off).
+    public static void ReleaseNow()
+    {
+        foreach (var action in paused)
+        {
+            try { action?.Enable(); } catch { /* the action's owner may be gone */ }
+        }
+        paused.Clear();
+        waitingForRelease = false;
+        Active = false;
+    }
+
     public static void Tick(Keyboard keyboard, Mouse mouse)
     {
         if (!waitingForRelease) return;

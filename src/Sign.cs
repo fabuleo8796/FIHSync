@@ -19,6 +19,12 @@ internal static class Sign
     static int total;
     static float doneAt = -1f;
 
+    internal static void Shutdown()
+    {
+        if (root != null) Object.Destroy(root);
+        root = null;
+    }
+
     internal static void Reset()
     {
         skipped = false;

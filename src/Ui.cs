@@ -25,7 +25,14 @@ internal static class Ui
     internal static TMP_FontAsset semiBold, medium;
     internal static Sprite rounded, small, circle;
     static bool built;
-    static GameObject toast;
+    static GameObject toast, events;
+
+    internal static void Shutdown()
+    {
+        if (toast != null) Object.Destroy(toast);
+        if (events != null) Object.Destroy(events);
+        toast = events = null;
+    }
     static RectTransform toastChip;
     static TextMeshProUGUI toastText;
     static CanvasGroup toastGroup;
@@ -191,7 +198,7 @@ internal static class Ui
     internal static void EnsureEventSystem()
     {
         if (EventSystem.current != null) return;
-        var go = new GameObject("FIHSync Events");
+        var go = events = new GameObject("FIHSync Events");
         Object.DontDestroyOnLoad(go);
         go.AddComponent<EventSystem>();
         go.AddComponent<InputSystemUIInputModule>().AssignDefaultActions();

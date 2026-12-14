@@ -23,6 +23,12 @@ internal static class PauseButton
     /// Whether the main menu (with our button) is on screen.
     internal static bool MenuOpen => button != null && button.activeInHierarchy;
 
+    internal static void Shutdown()
+    {
+        if (button != null) Object.Destroy(button);
+        button = null;
+    }
+
     internal static void Tick()
     {
         // look for the menu only while the cursor is free (menus), never while playing: a scene-wide search is a hitch

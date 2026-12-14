@@ -38,6 +38,12 @@ public static class Share
         Plugin.Logger.LogInfo($"sharing '{key}'");
     }
 
+    /// A mod that is switched off (FIH Mods Menu) stops sharing; it restores other players' looks itself.
+    public static void Unregister(string key)
+    {
+        if (mods.Remove(key)) Plugin.Logger.LogInfo($"stopped sharing '{key}'");
+    }
+
     /// A remote player by the FishNet client id `received` gave, or null while they're not spawned (loading, dead).
     public static EHS.PlayerRef FindPlayer(int ownerId)
     {

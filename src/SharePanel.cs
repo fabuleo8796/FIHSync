@@ -43,6 +43,13 @@ internal static class SharePanel
         Refresh();
     }
 
+    internal static void Shutdown()
+    {
+        Close();
+        if (root != null) Object.Destroy(root);
+        root = null;
+    }
+
     internal static void Close()
     {
         if (root == null || !root.activeSelf) return;

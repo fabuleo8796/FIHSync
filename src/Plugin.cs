@@ -20,7 +20,7 @@ namespace FIHSync;
 [BepInPlugin(Guid, "FIH Sync", Version)]
 public class Plugin : BasePlugin
 {
-    public const string Guid = "com.fabuleo8796.fihsync", Version = "0.1.2";
+    public const string Guid = "com.fabuleo8796.fihsync", Version = "0.1.3";
     internal static ManualLogSource Logger;
 
     internal enum Who { Everyone, FriendsOnly, Nobody }
@@ -52,12 +52,31 @@ public class Plugin : BasePlugin
 
         Steam.Resolve();
         ClassInjector.RegisterTypeInIl2Cpp<SyncDriver>();
-        var host = new GameObject("FIHSync");
+        host = new GameObject("FIHSync");
         Object.DontDestroyOnLoad(host);
         host.hideFlags = HideFlags.HideAndDontSave;
         host.AddComponent<SyncDriver>();
         Cache.Sweep();
         Log.LogInfo($"FIH Sync {Version} loaded: showing customizations from {ShowFrom.Value}, files kept {CacheDays.Value:0.#} days");
+    }
+
+    static GameObject host;
+
+    /// FIH Mods Menu can switch the mod off without restarting the game: undo everything Load and the driver made.
+    public override bool Unload()
+    {
+        ShowFrom.SettingChanged -= Recheck;
+        Blocked.SettingChanged -= Recheck;
+        VideosFrom.SettingChanged -= Reload;
+        SharePanel.Shutdown();
+        Sign.Shutdown();
+        PauseButton.Shutdown();
+        Ui.Shutdown();
+        GameControls.ReleaseNow();
+        if (host != null) { host.SetActive(false); Object.Destroy(host); }
+        host = null;
+        Log.LogInfo("FIH Sync switched off");
+        return true;
     }
 
     static void Recheck(object sender, EventArgs e) => Share.Recheck();
